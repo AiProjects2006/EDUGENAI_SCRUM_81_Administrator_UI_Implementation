@@ -68,7 +68,7 @@ export const aiActivityTypes = [
         value: 32
     },
     {
-        name: "Essay Creator",
+        name: "Problem Solving",
         value: 23
     }
 ];
