@@ -1,8 +1,8 @@
 .navbar {
 
-    background:#FFFFFF;
+    background: #FFFFFF;
 
-    border:1px solid #ECE8FF;
+    border: 1px solid #ECE8FF;
 
     border-radius: 15px;
 
@@ -16,19 +16,19 @@
 
     margin-bottom: 25px;
 
-    box-shadow:0 4px 14px rgba(88, 28, 135, 0.06);
+    box-shadow: 0 4px 14px rgba(88, 28, 135, 0.06);
 
 }
 
 .navbar h2 {
 
-    color:#1B1030;
+    color: #1B1030;
 
 }
 
 .navbar p {
 
-    color:#6E5D88;
+    color: #6E5D88;
 
 }
 
@@ -40,6 +40,6 @@
 
     align-items: center;
 
-    color:#5B21B6;
+    color: #5B21B6;
 
 }
