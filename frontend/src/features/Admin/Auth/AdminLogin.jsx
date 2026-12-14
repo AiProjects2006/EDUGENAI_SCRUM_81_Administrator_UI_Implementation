@@ -12,8 +12,14 @@ import {
 import { useAdminAuth } from '../../../context/AdminAuthContext';
 import './AdminAuth.css';
 
-const STUDENT_PORTAL_URL = import.meta.env.VITE_STUDENT_PORTAL_URL || 'http://localhost:5173';
-const CREATOR_PORTAL_URL = import.meta.env.VITE_CREATOR_PORTAL_URL || 'http://localhost:5175';
+const STUDENT_PORTAL_URL =
+  import.meta.env.VITE_STUDENT_UI_URL ||
+  import.meta.env.VITE_STUDENT_PORTAL_URL ||
+  'http://localhost:5175';
+const CREATOR_PORTAL_URL =
+  import.meta.env.VITE_CREATOR_UI_URL ||
+  import.meta.env.VITE_CREATOR_PORTAL_URL ||
+  'http://localhost:5174';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -167,4 +173,3 @@ export default function AdminLogin() {
     </div>
   );
 }
-
