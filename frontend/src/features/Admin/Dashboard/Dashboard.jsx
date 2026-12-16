@@ -1,91 +1,211 @@
 import "./Dashboard.css";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import BackofficeLayout from "../../../components/layout/BackofficeLayout.jsx";
 import DashboardCard from "./components/DashboardCard/DashboardCard.jsx";
-import RecentActivity from "./components/RecentActivity/RecentActivity.jsx";
 import UserTable from "./components/UserTable/UserTable.jsx";
-import { FaUser } from "react-icons/fa";
 import AnalyticsChart from "./components/AnalyticsChart/AnalyticsChart.jsx";
-import { Users, Sparkles, BookOpen } from "lucide-react";
-import { fetchBackofficeOverview } from "../../../services/backofficeService.js";
+import { FaUser } from "react-icons/fa";
+import { Users, Sparkles, BookOpen, RefreshCw, AlertCircle, Wifi } from "lucide-react";
+import {
+    fetchBackofficeOverview,
+    fetchAdminAnalyticsReports,
+    fetchBackofficeUsers
+} from "../../../services/backofficeService.js";
+import { mapBackendUserToRow } from "../../../utils/userMapper.js";
 
 function Dashboard() {
     const [overview, setOverview] = useState(null);
+    const [analytics, setAnalytics] = useState(null);
+    const [users, setUsers] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [refreshing, setRefreshing] = useState(false);
+    const [isLive, setIsLive] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("");
 
-    useEffect(() => {
-        let active = true;
-        fetchBackofficeOverview()
-            .then((data) => {
-                if (active && data && typeof data === "object") {
-                    setOverview(data);
-                }
-            })
-            .catch(() => {});
-        return () => {
-            active = false;
-        };
+    const loadDashboard = useCallback(async (isManual = false) => {
+        if (isManual) {
+            setRefreshing(true);
+        } else {
+            setLoading(true);
+        }
+
+        const [overviewRes, analyticsRes, usersRes] = await Promise.allSettled([
+            fetchBackofficeOverview(),
+            fetchAdminAnalyticsReports(),
+            fetchBackofficeUsers()
+        ]);
+
+        let anySuccess = false;
+
+        if (overviewRes.status === "fulfilled" && overviewRes.value && typeof overviewRes.value === "object") {
+            setOverview(overviewRes.value);
+            anySuccess = true;
+        }
+
+        if (analyticsRes.status === "fulfilled" && analyticsRes.value && typeof analyticsRes.value === "object") {
+            setAnalytics(analyticsRes.value);
+            anySuccess = true;
+        }
+
+        if (usersRes.status === "fulfilled" && Array.isArray(usersRes.value)) {
+            setUsers(usersRes.value.map(mapBackendUserToRow));
+            anySuccess = true;
+        } else if (
+            overviewRes.status === "fulfilled" &&
+            Array.isArray(overviewRes.value?.recentUsers)
+        ) {
+            setUsers(overviewRes.value.recentUsers.map(mapBackendUserToRow));
+        }
+
+        setIsLive(anySuccess);
+        setErrorMessage(
+            anySuccess
+                ? ""
+                : "Could not reach the Backoffice API. Start the backend services and click Refresh."
+        );
+        setLoading(false);
+        setRefreshing(false);
     }, []);
 
-    const totalUsersVal =
-        overview && Number(overview.totalUsers) > 0
-            ? Number(overview.totalUsers).toLocaleString()
-            : "12,450";
-    const activeStudentsVal =
-        overview && Number(overview.activeStudents) > 0
-            ? Number(overview.activeStudents).toLocaleString()
-            : "10,210";
-    const totalCoursesVal =
-        overview && Number(overview.totalCourses) > 0
-            ? Number(overview.totalCourses).toLocaleString()
-            : "450";
-    const totalActivitiesVal =
-        overview && Number(overview.totalActivities) > 0
-            ? Number(overview.totalActivities).toLocaleString()
-            : "45,200";
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            loadDashboard(false);
+        }, 0);
+        return () => window.clearTimeout(timer);
+    }, [loadDashboard]);
+
+    const summary = analytics?.summary || {};
+    const totalUsersCount = Number(
+        overview?.totalUsers ?? summary.totalUsers ?? users.length ?? 0
+    );
+    const totalStudentsCount = Number(
+        overview?.totalStudents ??
+            summary.totalStudents ??
+            users.filter((u) => u.role === "Student").length
+    );
+    const totalCreatorsCount = Number(
+        overview?.totalCreators ??
+            summary.totalCreators ??
+            users.filter((u) => u.role === "Content Creator").length
+    );
+    const activeStudentsCount = Number(
+        overview?.activeStudents ??
+            summary.activeStudents ??
+            users.filter((u) => u.role === "Student" && u.status === "Active").length
+    );
+    const totalCoursesCount = Number(
+        overview?.totalCourses ?? summary.totalCourses ?? 0
+    );
+    const publishedCoursesCount = Number(
+        overview?.publishedCourses ?? summary.publishedCourses ?? 0
+    );
+    const draftCoursesCount = Number(
+        overview?.draftCourses ?? summary.draftCourses ?? 0
+    );
+    const totalActivitiesCount = Number(
+        overview?.totalActivities ?? summary.totalActivities ?? 0
+    );
+    const totalActivitiesDone = Number(summary.totalActivitiesDone ?? 0);
 
     return (
         <BackofficeLayout>
             <div className="dashboard-page">
-                <h1 className="dashboard-title">Admin Dashboard</h1>
+                <div className="dashboard-header-row">
+                    <div>
+                        <h1 className="dashboard-title">Admin Dashboard</h1>
+                        <p className="dashboard-subtitle">
+                            Live overview of users, courses, and platform activity across EduGen AI.
+                        </p>
+                    </div>
 
-                <p className="dashboard-subtitle">
-                    Manage students and content creators across the ecosystem.
-                </p>
+                    <div className="dashboard-header-actions">
+                        <span className={`dashboard-live-pill ${isLive ? "live" : "offline"}`}>
+                            <Wifi size={14} />
+                            {loading ? "Connecting..." : isLive ? "Live · Backoffice API" : "Backend Offline"}
+                        </span>
+
+                        <button
+                            type="button"
+                            className="dashboard-refresh-btn"
+                            onClick={() => loadDashboard(true)}
+                            disabled={refreshing}
+                        >
+                            <RefreshCw size={15} className={refreshing ? "spin-icon" : ""} />
+                            {refreshing ? "Refreshing..." : "Refresh"}
+                        </button>
+                    </div>
+                </div>
+
+                {errorMessage && (
+                    <div className="dashboard-offline-banner">
+                        <AlertCircle size={17} />
+                        <span>{errorMessage}</span>
+                    </div>
+                )}
 
                 <div className="dashboard-cards">
                     <DashboardCard
                         title="Total Users"
-                        value={totalUsersVal}
+                        value={loading ? "—" : totalUsersCount.toLocaleString()}
+                        growth={
+                            loading
+                                ? ""
+                                : `${totalStudentsCount} students · ${totalCreatorsCount} creators`
+                        }
                         icon={<Users size={18} />}
                     />
 
                     <DashboardCard
                         title="Active Students"
-                        value={activeStudentsVal}
+                        value={loading ? "—" : activeStudentsCount.toLocaleString()}
+                        growth={
+                            loading
+                                ? ""
+                                : totalStudentsCount > 0
+                                ? `${Math.round((activeStudentsCount / totalStudentsCount) * 100)}% of students active`
+                                : "No students registered yet"
+                        }
                         icon={<FaUser size={18} />}
                     />
 
                     <DashboardCard
                         title="Total Courses"
-                        value={totalCoursesVal}
+                        value={loading ? "—" : totalCoursesCount.toLocaleString()}
+                        growth={
+                            loading
+                                ? ""
+                                : `${publishedCoursesCount} published · ${draftCoursesCount} pending`
+                        }
                         icon={<BookOpen size={18} />}
                     />
 
                     <DashboardCard
-                        title="AI Activities"
-                        value={totalActivitiesVal}
+                        title="AI & Learning Activities"
+                        value={loading ? "—" : totalActivitiesCount.toLocaleString()}
+                        growth={
+                            loading
+                                ? ""
+                                : `${totalActivitiesDone.toLocaleString()} learner completions`
+                        }
                         icon={<Sparkles size={18} />}
                     />
                 </div>
 
                 <div className="dashboard-middle">
-                    <AnalyticsChart />
-                    <RecentActivity />
+                    <AnalyticsChart
+                        overview={overview}
+                        analytics={analytics}
+                        loading={loading}
+                    />
                 </div>
 
                 <div className="dashboard-table">
-                    <UserTable />
+                    <UserTable
+                        users={users}
+                        loading={loading}
+                        onRefresh={() => loadDashboard(true)}
+                    />
                 </div>
             </div>
         </BackofficeLayout>

@@ -1,15 +1,13 @@
 import "./Users.css";
 
+import { useCallback, useEffect, useMemo, useState } from "react";
 import BackofficeLayout from "../../../components/layout/BackofficeLayout.jsx";
 import UserStats from "./components/UserStats/UserStats.jsx";
 import UserFilter from "./components/UserFilter/UserFilter.jsx";
 import UserManagementTable from "./components/UserTable/UserManagementTable.jsx";
 import Pagination from "./components/Pagination/Pagination.jsx";
-import { useState, useEffect, useCallback } from "react";
 import AddUserModal from "./components/AddUserModal/AddUserModal.jsx";
 import DeleteUserModal from "./components/DeleteUserModal/DeleteUserModal.jsx";
-
-import { userStats as fallbackUserStats, users as initialUsers } from "./data/usersData.js";
 import {
     fetchBackofficeUsers,
     registerBackofficeUser,
@@ -17,182 +15,219 @@ import {
     updateBackofficeUserStatus,
     deleteBackofficeUser
 } from "../../../services/backofficeService.js";
-import { UserPlus } from "lucide-react";
+import {
+    mapBackendUserToRow,
+    buildRegisterPayload,
+    buildUpdatePayload,
+    toBackendStatus
+} from "../../../utils/userMapper.js";
+import { UserPlus, RefreshCw, AlertCircle, CheckCircle2, Wifi } from "lucide-react";
 
-const mapBackendUserToRow = (u) => {
-    const firstName = u.firstName || "";
-    const lastName = u.lastName || "";
-    const fullName = `${firstName} ${lastName}`.trim() || u.username || u.email || "Platform User";
-    const initials = fullName
-        .split(/\s+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((n) => n[0])
-        .join("")
-        .toUpperCase() || "U";
-
-    const rawRole = String(u.role || "STUDENT").toUpperCase();
-    const roleLabel =
-        rawRole === "CONTENT_CREATOR"
-            ? "Content Creator"
-            : rawRole === "ADMIN"
-            ? "Administrator"
-            : "Student";
-
-    const rawStatus = String(u.accountStatus || "ACTIVE").toUpperCase();
-    const statusLabel =
-        rawStatus === "SUSPENDED"
-            ? "Suspended"
-            : rawStatus === "PENDING_VERIFICATION"
-            ? "Pending"
-            : rawStatus === "INACTIVE"
-            ? "Inactive"
-            : "Active";
-
-    const joinedDate = u.createdAt
-        ? new Date(u.createdAt).toLocaleDateString("en-US", {
-              month: "short",
-              day: "2-digit",
-              year: "numeric"
-          })
-        : new Date().toLocaleDateString();
-
-    return {
-        id: `ID: ${u.id}`,
-        rawId: u.id,
-        name: fullName,
-        fullName,
-        email: u.email || "",
-        role: roleLabel,
-        grade: u.preferredSubjects || (rawRole === "STUDENT" ? "Student Portal" : "Curriculum"),
-        status: statusLabel,
-        joined: joinedDate,
-        initials
-    };
-};
-
-const toBackendRole = (uiRole) => {
-    const r = String(uiRole || "").toLowerCase();
-    if (r.includes("creator")) return "CONTENT_CREATOR";
-    if (r.includes("admin")) return "ADMIN";
-    return "STUDENT";
-};
-
-const toBackendStatus = (uiStatus) => {
-    const s = String(uiStatus || "").toLowerCase();
-    if (s.includes("suspend")) return "SUSPENDED";
-    if (s.includes("pending")) return "PENDING_VERIFICATION";
-    if (s.includes("inactive")) return "INACTIVE";
-    return "ACTIVE";
-};
+const PAGE_SIZE = 8;
 
 function Users() {
+    const [users, setUsers] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [refreshing, setRefreshing] = useState(false);
+    const [isLive, setIsLive] = useState(false);
+    const [loadError, setLoadError] = useState("");
+    const [toast, setToast] = useState(null);
+
     const [showModal, setShowModal] = useState(false);
-    const [users, setUsers] = useState(initialUsers);
-    const [stats, setStats] = useState(fallbackUserStats);
     const [editingUser, setEditingUser] = useState(null);
+    const [saving, setSaving] = useState(false);
+    const [modalError, setModalError] = useState("");
     const [deleteUser, setDeleteUser] = useState(null);
     const [deletingId, setDeletingId] = useState(null);
+    const [updatingStatusId, setUpdatingStatusId] = useState(null);
 
-    const loadUsersFromBackoffice = useCallback(async () => {
+    const [searchQuery, setSearchQuery] = useState("");
+    const [roleFilter, setRoleFilter] = useState("All");
+    const [statusFilter, setStatusFilter] = useState("All");
+    const [gradeFilter, setGradeFilter] = useState("All");
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const showToast = useCallback((type, message) => {
+        setToast({ type, message });
+        window.setTimeout(() => {
+            setToast((current) => (current?.message === message ? null : current));
+        }, 4000);
+    }, []);
+
+    const loadUsersFromBackoffice = useCallback(async (isManual = false) => {
+        if (isManual) {
+            setRefreshing(true);
+        } else {
+            setLoading(true);
+        }
         try {
             const backendUsers = await fetchBackofficeUsers();
-            if (Array.isArray(backendUsers) && backendUsers.length > 0) {
-                const mapped = backendUsers.map(mapBackendUserToRow);
-                setUsers(mapped);
-
-                const total = mapped.length;
-                const students = mapped.filter((u) => u.role === "Student").length;
-                const creators = mapped.filter((u) => u.role === "Content Creator").length;
-                const active = mapped.filter((u) => u.status === "Active").length;
-
-                setStats([
-                    { title: "Total Users", value: total.toLocaleString(), icon: "users" },
-                    { title: "Total Students", value: students.toLocaleString(), icon: "students" },
-                    { title: "Content Creators", value: creators.toLocaleString(), icon: "creator" },
-                    { title: "Active Users", value: active.toLocaleString(), icon: "active" }
-                ]);
-            }
+            const mapped = Array.isArray(backendUsers)
+                ? backendUsers.map(mapBackendUserToRow)
+                : [];
+            setUsers(mapped);
+            setIsLive(true);
+            setLoadError("");
         } catch (err) {
-            console.warn("Using fallback user table (Backoffice API offline):", err.message);
+            setIsLive(false);
+            setLoadError(
+                err.message ||
+                    "Could not load users from Backoffice API. Ensure User Service and Backoffice API are running."
+            );
+        } finally {
+            setLoading(false);
+            setRefreshing(false);
         }
     }, []);
 
     useEffect(() => {
-        loadUsersFromBackoffice();
+        const timer = window.setTimeout(() => {
+            loadUsersFromBackoffice(false);
+        }, 0);
+        return () => window.clearTimeout(timer);
     }, [loadUsersFromBackoffice]);
 
-    const handleAddUser = async (newUser) => {
-        const parts = (newUser.fullName || "New User").trim().split(/\s+/);
-        const firstName = parts[0] || "New";
-        const lastName = parts.slice(1).join(" ") || "User";
-        const cleanEmail = (newUser.email || "").trim().toLowerCase();
+    const stats = useMemo(() => {
+        const total = users.length;
+        const students = users.filter((u) => u.role === "Student").length;
+        const creators = users.filter((u) => u.role === "Content Creator").length;
+        const active = users.filter((u) => u.status === "Active").length;
 
-        try {
-            const resp = await registerBackofficeUser({
-                firstName,
-                lastName,
-                username: cleanEmail.split("@")[0].replace(/[^a-zA-Z0-9_]/g, ""),
-                email: cleanEmail,
-                password: newUser.password || "User@1234",
-                contactNumber: "0770000000",
-                role: toBackendRole(newUser.role),
-                accountStatus: toBackendStatus(newUser.status),
-                preferredSubjects: newUser.grade || ""
-            });
-            if (resp && resp.user) {
-                setUsers((prev) => [mapBackendUserToRow(resp.user), ...prev]);
-                setShowModal(false);
-                return;
+        return [
+            { title: "Total Users", value: loading ? "—" : total.toLocaleString(), icon: "users" },
+            { title: "Total Students", value: loading ? "—" : students.toLocaleString(), icon: "students" },
+            { title: "Content Creators", value: loading ? "—" : creators.toLocaleString(), icon: "creator" },
+            { title: "Active Users", value: loading ? "—" : active.toLocaleString(), icon: "active" }
+        ];
+    }, [users, loading]);
+
+    const filteredUsers = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        return users.filter((user) => {
+            if (roleFilter !== "All" && user.role !== roleFilter) {
+                return false;
             }
-        } catch (err) {
-            console.warn("Backoffice user registration fallback to local state:", err.message);
-        }
+            if (statusFilter !== "All" && user.status !== statusFilter) {
+                return false;
+            }
+            if (gradeFilter !== "All") {
+                const hayGrade = `${user.grade || ""} ${user.gradeDisplay || ""}`.toLowerCase();
+                if (!hayGrade.includes(gradeFilter.toLowerCase())) {
+                    return false;
+                }
+            }
+            if (q) {
+                const hay = [
+                    user.id,
+                    user.name,
+                    user.email,
+                    user.username,
+                    user.contactNumber,
+                    user.role,
+                    user.gradeDisplay,
+                    user.status
+                ]
+                    .filter(Boolean)
+                    .join(" ")
+                    .toLowerCase();
+                if (!hay.includes(q)) {
+                    return false;
+                }
+            }
+            return true;
+        });
+    }, [users, searchQuery, roleFilter, statusFilter, gradeFilter]);
 
-        const localUser = {
-            id: `ID: ${Math.floor(Math.random() * 100000)}`,
-            name: newUser.fullName,
-            initials: newUser.fullName
-                .split(" ")
-                .map((name) => name[0])
-                .join("")
-                .toUpperCase(),
-            joined: new Date().toLocaleDateString(),
-            ...newUser
-        };
-        setUsers((prev) => [localUser, ...prev]);
-        setShowModal(false);
+    const totalPages = Math.max(1, Math.ceil(filteredUsers.length / PAGE_SIZE));
+    const safeCurrentPage = Math.min(currentPage, totalPages);
+
+    const paginatedUsers = useMemo(() => {
+        const start = (safeCurrentPage - 1) * PAGE_SIZE;
+        return filteredUsers.slice(start, start + PAGE_SIZE);
+    }, [filteredUsers, safeCurrentPage]);
+
+    const handleClearFilters = () => {
+        setSearchQuery("");
+        setRoleFilter("All");
+        setStatusFilter("All");
+        setGradeFilter("All");
+        setCurrentPage(1);
+    };
+
+    const handleAddUser = async (newUser) => {
+        setSaving(true);
+        setModalError("");
+        try {
+            await registerBackofficeUser(buildRegisterPayload(newUser));
+            setShowModal(false);
+            setEditingUser(null);
+            await loadUsersFromBackoffice(true);
+            showToast("success", `${newUser.fullName} was registered successfully.`);
+        } catch (err) {
+            setModalError(err.message || "Failed to register user.");
+        } finally {
+            setSaving(false);
+        }
     };
 
     const handleEditUser = (user) => {
         setEditingUser(user);
+        setModalError("");
         setShowModal(true);
     };
 
     const handleUpdateUser = async (updatedUser) => {
-        const rawId = updatedUser.rawId || Number(String(updatedUser.id || "").replace(/\D+/g, ""));
-        if (rawId) {
-            const parts = (updatedUser.fullName || updatedUser.name || "").trim().split(/\s+/);
-            const firstName = parts[0] || "User";
-            const lastName = parts.slice(1).join(" ") || "Account";
-            try {
-                await updateBackofficeUser(rawId, {
-                    firstName,
-                    lastName,
-                    email: updatedUser.email,
-                    contactNumber: "0770000000"
-                });
-                await updateBackofficeUserStatus(rawId, toBackendStatus(updatedUser.status));
-            } catch (err) {
-                console.warn("Backoffice user update fallback:", err.message);
-            }
+        const rawId =
+            updatedUser.rawId ?? Number(String(updatedUser.id || "").replace(/\D+/g, ""));
+        if (!rawId) {
+            setModalError("Invalid user identifier.");
+            return;
         }
+        setSaving(true);
+        setModalError("");
+        try {
+            const payload = buildUpdatePayload(updatedUser);
+            const updatedRecord = await updateBackofficeUser(rawId, payload);
+            await updateBackofficeUserStatus(rawId, toBackendStatus(updatedUser.status));
 
-        setUsers((prev) =>
-            prev.map((user) => (user.id === updatedUser.id ? updatedUser : user))
-        );
-        setEditingUser(null);
-        setShowModal(false);
+            if (updatedRecord && typeof updatedRecord === "object" && updatedRecord.id) {
+                const mapped = mapBackendUserToRow({
+                    ...updatedRecord,
+                    accountStatus: toBackendStatus(updatedUser.status)
+                });
+                setUsers((prev) =>
+                    prev.map((u) => (u.rawId === rawId ? mapped : u))
+                );
+            }
+            setEditingUser(null);
+            setShowModal(false);
+            await loadUsersFromBackoffice(true);
+            showToast("success", `${updatedUser.fullName} details updated.`);
+        } catch (err) {
+            setModalError(err.message || "Failed to update user details.");
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    const handleQuickStatusChange = async (user, nextStatus) => {
+        if (!user?.rawId || user.status === nextStatus) return;
+        setUpdatingStatusId(user.id);
+        try {
+            await updateBackofficeUserStatus(user.rawId, toBackendStatus(nextStatus));
+            setUsers((prev) =>
+                prev.map((u) =>
+                    u.id === user.id
+                        ? { ...u, status: nextStatus, rawStatus: toBackendStatus(nextStatus) }
+                        : u
+                )
+            );
+            showToast("success", `${user.name} status updated to ${nextStatus}.`);
+        } catch (err) {
+            showToast("error", err.message || "Failed to update user status.");
+        } finally {
+            setUpdatingStatusId(null);
+        }
     };
 
     const handleDeleteUser = (user) => {
@@ -200,24 +235,23 @@ function Users() {
     };
 
     const confirmDeleteUser = async (id) => {
-        setDeletingId(id);
         const target = users.find((u) => u.id === id);
-        const rawId = target?.rawId || Number(String(id || "").replace(/\D+/g, ""));
-
-        if (rawId) {
-            try {
-                await deleteBackofficeUser(rawId);
-            } catch (err) {
-                console.warn("Backoffice user delete fallback:", err.message);
-            }
-        }
-
-        setTimeout(() => {
-            setUsers((prev) => prev.filter((user) => user.id !== id));
-            setDeletingId(null);
-        }, 300);
-
+        const rawId = target?.rawId ?? Number(String(id || "").replace(/\D+/g, ""));
+        setDeletingId(id);
         setDeleteUser(null);
+
+        try {
+            if (rawId) {
+                await deleteBackofficeUser(rawId);
+            }
+            setUsers((prev) => prev.filter((u) => u.id !== id));
+            showToast("success", `${target?.name || "User"} was deleted.`);
+            await loadUsersFromBackoffice(true);
+        } catch (err) {
+            showToast("error", err.message || "Failed to delete user.");
+        } finally {
+            setDeletingId(null);
+        }
     };
 
     return (
@@ -227,18 +261,58 @@ function Users() {
                     <div>
                         <h1>User Management</h1>
                         <p>
-                            Manage students and content creators across the ecosystem.
+                            Create, update, filter, and manage all student, creator, and admin accounts live.
                         </p>
                     </div>
 
-                    <button
-                        className="add-user-btn"
-                        onClick={() => setShowModal(true)}
-                    >
-                        <UserPlus size={18} />
-                        <span>Add New User</span>
-                    </button>
+                    <div className="users-header-actions">
+                        <span className={`users-live-pill ${isLive ? "live" : "offline"}`}>
+                            <Wifi size={14} />
+                            {loading ? "Connecting..." : isLive ? "Live · User Service" : "Offline"}
+                        </span>
+
+                        <button
+                            type="button"
+                            className="users-refresh-btn"
+                            onClick={() => loadUsersFromBackoffice(true)}
+                            disabled={refreshing}
+                        >
+                            <RefreshCw size={15} className={refreshing ? "users-spin" : ""} />
+                            {refreshing ? "Syncing..." : "Refresh"}
+                        </button>
+
+                        <button
+                            type="button"
+                            className="add-user-btn"
+                            onClick={() => {
+                                setEditingUser(null);
+                                setModalError("");
+                                setShowModal(true);
+                            }}
+                        >
+                            <UserPlus size={18} />
+                            <span>Add New User</span>
+                        </button>
+                    </div>
                 </div>
+
+                {loadError && (
+                    <div className="users-alert-banner error">
+                        <AlertCircle size={17} />
+                        <span>{loadError}</span>
+                    </div>
+                )}
+
+                {toast && (
+                    <div className={`users-alert-banner ${toast.type}`}>
+                        {toast.type === "success" ? (
+                            <CheckCircle2 size={17} />
+                        ) : (
+                            <AlertCircle size={17} />
+                        )}
+                        <span>{toast.message}</span>
+                    </div>
+                )}
 
                 <div className="users-stats">
                     {stats.map((stat) => (
@@ -251,26 +325,61 @@ function Users() {
                     ))}
                 </div>
 
-                <UserFilter />
-
-                <UserManagementTable
-                    users={users}
-                    onEdit={handleEditUser}
-                    onDelete={handleDeleteUser}
-                    deletingId={deletingId}
+                <UserFilter
+                    search={searchQuery}
+                    role={roleFilter}
+                    status={statusFilter}
+                    grade={gradeFilter}
+                    onSearchChange={(val) => {
+                        setSearchQuery(val);
+                        setCurrentPage(1);
+                    }}
+                    onRoleChange={(val) => {
+                        setRoleFilter(val);
+                        setCurrentPage(1);
+                    }}
+                    onStatusChange={(val) => {
+                        setStatusFilter(val);
+                        setCurrentPage(1);
+                    }}
+                    onGradeChange={(val) => {
+                        setGradeFilter(val);
+                        setCurrentPage(1);
+                    }}
+                    onClear={handleClearFilters}
                 />
 
-                <Pagination />
+                <UserManagementTable
+                    users={paginatedUsers}
+                    loading={loading}
+                    onEdit={handleEditUser}
+                    onDelete={handleDeleteUser}
+                    onStatusChange={handleQuickStatusChange}
+                    deletingId={deletingId}
+                    updatingStatusId={updatingStatusId}
+                />
+
+                <Pagination
+                    currentPage={safeCurrentPage}
+                    totalPages={totalPages}
+                    totalItems={filteredUsers.length}
+                    pageSize={PAGE_SIZE}
+                    onPageChange={setCurrentPage}
+                />
             </div>
 
             {showModal && (
                 <AddUserModal
+                    key={editingUser ? `edit-${editingUser.id}` : "add-new"}
                     onClose={() => {
                         setShowModal(false);
                         setEditingUser(null);
+                        setModalError("");
                     }}
                     onSave={editingUser ? handleUpdateUser : handleAddUser}
                     editingUser={editingUser}
+                    saving={saving}
+                    error={modalError}
                 />
             )}
 

@@ -789,3 +789,236 @@
     background: #FFFFFF;
     box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14);
 }
+
+/* Verification Documents Badges & Review Panel */
+.qual-badges-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.docs-count-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: #F1F5F9;
+    color: #64748B;
+    border: 1px solid #E2E8F0;
+}
+
+.docs-count-badge.has-docs {
+    background: #ECFDF5;
+    color: #047857;
+    border-color: #A7F3D0;
+}
+
+.admin-docs-review-section {
+    background: #FAF8FF;
+    border: 1px solid #E9D5FF;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.admin-docs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.admin-docs-header h5 {
+    margin: 0;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #5B21B6;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-docs-header span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6E5D88;
+}
+
+.admin-docs-empty {
+    padding: 14px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px dashed #DDD6FE;
+    color: #7B6C92;
+    font-size: 0.84rem;
+    text-align: center;
+}
+
+.admin-docs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-doc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #FFFFFF;
+    border: 1px solid #EDE9FE;
+    border-radius: 11px;
+    flex-wrap: wrap;
+}
+
+.admin-doc-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.admin-doc-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.admin-doc-icon.cv {
+    background: #EDE9FE;
+    color: #6D28D9;
+}
+
+.admin-doc-icon.cert {
+    background: #FCE7F3;
+    color: #DB2777;
+}
+
+.admin-doc-meta {
+    min-width: 0;
+}
+
+.admin-doc-meta strong {
+    display: block;
+    font-size: 0.86rem;
+    color: #1B1030;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-doc-meta span {
+    font-size: 0.75rem;
+    color: #6E5D88;
+}
+
+.admin-doc-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-doc-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-doc-action.view {
+    background: #F5F3FF;
+    color: #5B21B6;
+    border: 1px solid #DDD6FE;
+}
+
+.btn-doc-action.view:hover {
+    background: #EDE9FE;
+}
+
+.btn-doc-action.download {
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+}
+
+.btn-doc-action.download:hover {
+    background: #D1FAE5;
+}
+
+.admin-doc-preview-modal {
+    width: min(860px, 94vw);
+    max-height: 90vh;
+    background: #FFFFFF;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 60px rgba(27, 16, 48, 0.35);
+}
+
+.admin-doc-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #FAF8FF;
+    border-bottom: 1px solid #EDE9FE;
+}
+
+.admin-doc-preview-header strong {
+    display: block;
+    font-size: 0.96rem;
+    color: #1B1030;
+}
+
+.admin-doc-preview-header span {
+    font-size: 0.78rem;
+    color: #6E5D88;
+}
+
+.admin-doc-preview-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-doc-preview-body {
+    padding: 18px;
+    background: #F8F6FF;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.admin-doc-preview-body img {
+    max-width: 100%;
+    max-height: 72vh;
+    border-radius: 10px;
+}
+
+.admin-doc-preview-body iframe {
+    width: 100%;
+    height: 72vh;
+    border: none;
+    border-radius: 10px;
+    background: #FFFFFF;
+}

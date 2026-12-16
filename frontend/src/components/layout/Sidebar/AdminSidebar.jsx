@@ -8,9 +8,7 @@ import {
     BookOpen,
     BarChart3,
     Bell,
-    Settings,
-    LogOut,
-    ShieldCheck
+    LogOut
 } from "lucide-react";
 import { useAdminAuth } from "../../../context/AdminAuthContext";
 import "./Sidebar.css";
@@ -94,25 +92,13 @@ function Sidebar() {
 
                     <li>
                         <NavLink
-                            to="/content-moderation"
-                            className={({ isActive }) =>
-                                isActive ? "active" : ""
-                            }
-                        >
-                            <ShieldCheck size={20} />
-                            <span>Content Moderation</span>
-                        </NavLink>
-                    </li>
-
-                    <li>
-                        <NavLink
-                            to="/platform-analytics"
+                            to="/analytics-reports"
                             className={({ isActive }) =>
                                 isActive ? "active" : ""
                             }
                         >
                             <BarChart3 size={20} />
-                            <span>Platform Analytics</span>
+                            <span>Analytics &amp; Reports</span>
                         </NavLink>
                     </li>
 
@@ -125,18 +111,6 @@ function Sidebar() {
                         >
                             <Bell size={20} />
                             <span>Notifications</span>
-                        </NavLink>
-                    </li>
-
-                    <li>
-                        <NavLink
-                            to="/settings"
-                            className={({ isActive }) =>
-                                isActive ? "active" : ""
-                            }
-                        >
-                            <Settings size={20} />
-                            <span>Settings</span>
                         </NavLink>
                     </li>
                 </ul>

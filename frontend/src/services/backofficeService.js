@@ -385,3 +385,92 @@ export const fetchBackofficeEnrollments = async () => {
   const data = await requestBackoffice('/enrollments');
   return Array.isArray(data) ? data : [];
 };
+
+/**
+ * Unified Admin Analytics & Reports BFF
+ * Architecture flow: Admin UI -> API Gateway (:8087) -> Backoffice API (:8086)
+ *   -> User + Course + Activity + Enrollment + Progress Tracking Services
+ */
+export const fetchAdminAnalyticsReports = async () => {
+  return requestBackoffice('/analytics-reports/admin');
+};
+
+export const fetchBackofficeProgressOverview = async () => {
+  return requestBackoffice('/analytics-reports/progress/overview');
+};
+
+export const downloadAdminReportCsvFromBackoffice = async (type = 'summary') => {
+  const token = localStorage.getItem('access_token');
+  const validToken = isJwtToken(token) ? token : null;
+  const headers = validToken ? { Authorization: `Bearer ${validToken}` } : {};
+  const qs = `?type=${encodeURIComponent(type)}`;
+  const urls = [
+    `${GATEWAY_URL}/api/v1/backoffice/analytics-reports/admin/export${qs}`,
+    `${BACKOFFICE_URL}/api/v1/backoffice/analytics-reports/admin/export${qs}`
+  ];
+
+  for (const url of urls) {
+    try {
+      let res = await fetch(url, { headers });
+      if (res.status === 401 && headers.Authorization) {
+        res = await fetch(url);
+      }
+      if (res.ok) {
+        return await res.text();
+      }
+    } catch {
+      // Try next route
+    }
+  }
+  return null;
+};
+
+/**
+ * Admin Notification Hub BFF
+ * Architecture flow: Admin UI -> API Gateway (:8087) -> Backoffice API (:8086)
+ *   -> Notification Service (:8093) + User Service (:8081)
+ */
+export const fetchAdminNotificationHub = async () => {
+  return requestBackoffice('/notifications');
+};
+
+export const sendAdminNotificationBroadcast = async (payload) => {
+  const sent = await requestBackoffice('/notifications/broadcast', {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+  broadcastCourseChange('NOTIFICATION_SENT', sent);
+  return sent;
+};
+
+export const toggleAdminNotificationAutomation = async (id, enabled) => {
+  return requestBackoffice(`/notifications/automations/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ enabled })
+  });
+};
+
+export const downloadAdminNotificationLogsCsv = async () => {
+  const token = localStorage.getItem('access_token');
+  const validToken = isJwtToken(token) ? token : null;
+  const headers = validToken ? { Authorization: `Bearer ${validToken}` } : {};
+  const urls = [
+    `${GATEWAY_URL}/api/v1/backoffice/notifications/export`,
+    `${BACKOFFICE_URL}/api/v1/backoffice/notifications/export`
+  ];
+
+  for (const url of urls) {
+    try {
+      let res = await fetch(url, { headers });
+      if (res.status === 401 && headers.Authorization) {
+        res = await fetch(url);
+      }
+      if (res.ok) {
+        return await res.text();
+      }
+    } catch {
+      // Try next route
+    }
+  }
+  return null;
+};
