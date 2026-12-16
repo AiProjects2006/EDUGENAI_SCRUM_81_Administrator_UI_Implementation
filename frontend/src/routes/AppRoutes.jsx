@@ -6,10 +6,8 @@ import Dashboard from "../features/Admin/Dashboard/Dashboard.jsx";
 import Users from "../features/Admin/UserManagement/Users.jsx";
 import CreatorManagement from "../features/Admin/CreatorManagement/CreatorManagement.jsx";
 import Courses from "../features/Admin/Courses/Courses.jsx";
-import PlatformAnalytics from "../features/Admin/PlatformAnalytics/PlatformAnalytics";
+import AdminAnalyticsReports from "../features/Admin/AnalyticsReports/AdminAnalyticsReports.jsx";
 import NotificationManagement from "../features/Admin/NotificationManagement/NotificationManagement";
-import Settings from "../features/Admin/Settings/Settings";
-import ContentModeration from "../features/Admin/ContentModeration/ContentModeration";
 
 function ProtectedRoute({ children }) {
     const { isAuthenticated } = useAdminAuth();
@@ -70,21 +68,22 @@ function AppRoutes() {
             />
 
             <Route
-                path="/content-moderation"
+                path="/analytics-reports"
                 element={
                     <ProtectedRoute>
-                        <ContentModeration />
+                        <AdminAnalyticsReports />
                     </ProtectedRoute>
                 }
             />
 
             <Route
                 path="/platform-analytics"
-                element={
-                    <ProtectedRoute>
-                        <PlatformAnalytics />
-                    </ProtectedRoute>
-                }
+                element={<Navigate to="/analytics-reports" replace />}
+            />
+
+            <Route
+                path="/reports"
+                element={<Navigate to="/analytics-reports" replace />}
             />
 
             <Route
@@ -92,15 +91,6 @@ function AppRoutes() {
                 element={
                     <ProtectedRoute>
                         <NotificationManagement />
-                    </ProtectedRoute>
-                }
-            />
-
-            <Route
-                path="/settings"
-                element={
-                    <ProtectedRoute>
-                        <Settings />
                     </ProtectedRoute>
                 }
             />

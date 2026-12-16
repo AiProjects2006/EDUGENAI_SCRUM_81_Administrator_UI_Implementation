@@ -104,7 +104,7 @@ function CreatorSidebar() {
                     </li>
 
                     <li>
-                        <NavLink to="/analytics">
+                        <NavLink to="/analytics-reports">
                             <BarChart3 size={20} />
                             <span>Analytics & Reports</span>
                         </NavLink>

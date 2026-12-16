@@ -9,12 +9,12 @@
     overflow-x: auto;
 }
 
-table {
+.user-table-card table {
     width: 100%;
     border-collapse: collapse;
 }
 
-th {
+.user-table-card th {
     text-align: left;
     padding: 14px 16px;
     background: #FAF8FF;
@@ -26,16 +26,34 @@ th {
     border-bottom: 1.5px solid #EDE9FE;
 }
 
-td {
-    padding: 16px;
+.user-table-card td {
+    padding: 15px 16px;
     border-bottom: 1px solid #EDE9FE;
     color: #24143D;
     font-size: 0.9rem;
     vertical-align: middle;
 }
 
-tr:hover td {
+.user-table-card tr:hover td {
     background: #FAF8FF;
+}
+
+.um-empty-cell {
+    text-align: center;
+    padding: 32px 16px !important;
+    color: #6E5D88 !important;
+    font-size: 0.92rem;
+}
+
+.um-email {
+    font-weight: 500;
+    color: #1B1030;
+}
+
+.um-phone {
+    font-size: 0.78rem;
+    color: #7B6C92;
+    margin-top: 2px;
 }
 
 .user-info {
@@ -55,6 +73,7 @@ tr:hover td {
     justify-content: center;
     font-weight: 700;
     font-size: 0.92rem;
+    flex-shrink: 0;
     box-shadow: 0 4px 12px rgba(109, 40, 217, 0.24);
 }
 
@@ -77,39 +96,51 @@ tr:hover td {
     border: 1px solid #E9D5FF;
     padding: 5px 12px;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.3px;
+    white-space: nowrap;
 }
 
-.status {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 12px;
+.status-select {
+    padding: 6px 12px;
     border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
 }
 
-.status.active {
+.status-select.active {
     background: #DCFCE7;
     color: #15803D;
     border: 1px solid #86EFAC;
 }
 
-.status.pending {
+.status-select.pending {
     background: #FEF3C7;
     color: #B45309;
     border: 1px solid #FDE68A;
 }
 
-.status.suspended {
+.status-select.inactive {
+    background: #F1F5F9;
+    color: #475569;
+    border: 1px solid #CBD5E1;
+}
+
+.status-select.suspended {
     background: #FEF2F2;
     color: #DC2626;
     border: 1px solid #FECACA;
+}
+
+.status-select:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
 
 .icon-btn {
@@ -137,6 +168,7 @@ tr:hover td {
     background: #FEF2F2;
     color: #DC2626;
     border-color: #FECACA;
+    margin-right: 0;
 }
 
 .icon-btn.delete:hover {
@@ -145,9 +177,8 @@ tr:hover td {
     color: #B91C1C;
 }
 
-/* Row delete animation */
 .deleting-row {
-    animation: fadeOutRow .35s ease forwards;
+    animation: fadeOutRow 0.35s ease forwards;
 }
 
 @keyframes fadeOutRow {
