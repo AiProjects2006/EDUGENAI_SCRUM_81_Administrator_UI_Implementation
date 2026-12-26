@@ -34,7 +34,7 @@ function CourseModal({ course, mode, onClose, onSave }) {
     const isViewMode = mode === "view";
 
     return (
-        <div className="modal-overlay">
+        <div className="modal-overlay course-modal-overlay">
             <div className="course-modal">
 
                 <div className="modal-header">

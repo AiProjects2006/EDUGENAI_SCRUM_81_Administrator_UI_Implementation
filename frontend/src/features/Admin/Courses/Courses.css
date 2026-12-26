@@ -246,3 +246,260 @@
     }
 
 }
+
+@media (max-width: 1024px) {
+    .courses-page {
+        margin-left: 0;
+        width: 100%;
+        min-width: 0;
+        padding: 80px 20px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .courses-page {
+        padding: 80px 16px 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .courses-page {
+        padding: 76px 12px 12px;
+    }
+}
+
+.courses-page {
+    min-width: 0;
+}
+
+.courses-page .course-table-section,
+.courses-page .courses-content,
+.courses-page .course-management-layout {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.courses-page .course-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.courses-page .course-stat-card {
+    min-width: 0;
+}
+
+.courses-page .course-stat-icon {
+    flex-shrink: 0;
+}
+
+.courses-page .course-details {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.courses-page .course-info-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1024px) {
+
+    .courses-page {
+        margin-left: 0;
+        width: 100%;
+        max-width: 100%;
+        padding: 80px 20px 20px;
+    }
+
+    .courses-page .course-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .courses-page .course-management-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .courses-page .courses-content {
+        padding: 18px;
+    }
+
+    .courses-page .course-filters {
+        flex-wrap: wrap;
+    }
+
+    .courses-page .course-pagination {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .courses-page {
+        padding: 80px 16px 16px;
+    }
+
+    .courses-page .courses-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .courses-page .courses-header h1 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .courses-page .course-stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .courses-page .course-stat-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .courses-page .courses-content {
+        padding: 12px;
+        margin-top: 16px;
+    }
+
+    .courses-page .courses-content h2 {
+        font-size: 20px;
+    }
+
+    .courses-page .course-table-section {
+        padding: 8px;
+    }
+
+    .courses-page .course-filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .courses-page .course-filters .search-box {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        min-height: 44px;
+    }
+
+    .courses-page .search-box input {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .courses-page .course-filters select,
+    .courses-page .reset-filter-btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+
+    .courses-page .course-table-wrapper {
+        padding: 0;
+        margin-top: 16px;
+    }
+
+    .courses-page .course-actions button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .courses-page .course-pagination {
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .courses-page .pagination-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .courses-page .pagination-buttons button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .courses-page .course-details-content {
+        padding: 14px;
+    }
+
+    .courses-page .course-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .courses-page .course-details-actions button {
+        min-height: 44px;
+    }
+
+    .courses-page .empty-details {
+        min-height: 160px;
+    }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 360px) {
+
+    .courses-page {
+        padding: 80px 12px 12px;
+    }
+
+    .courses-page .course-info-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Fix course filter overflow */
+
+.courses-page .course-table-section .course-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.courses-page .course-filters .search-box {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.courses-page .course-filters select {
+    flex: 1 1 125px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+
+    .courses-page .course-filters .search-box,
+    .courses-page .course-filters select,
+    .courses-page .reset-filter-btn {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}

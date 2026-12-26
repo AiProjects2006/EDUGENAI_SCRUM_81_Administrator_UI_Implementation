@@ -132,6 +132,277 @@
     margin-top:24px;
 }
 
+.dashboard-page,
+.dashboard-cards,
+.dashboard-middle,
+.dashboard-table {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.dashboard-page .dashboard-card,
+.dashboard-page .card-content,
+.dashboard-page .analytics-card {
+    min-width: 0;
+}
+
+.dashboard-page .card-content {
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .card-icon {
+    flex-shrink: 0;
+}
+
+.dashboard-page .dashboard-middle {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.dashboard-page .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Tablet and Smaller Laptop */
+
+@media (max-width: 1024px) {
+
+    .dashboard-page {
+        padding: 8px 0;
+        min-height: auto;
+    }
+
+    .dashboard-page .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .dashboard-page .analytics-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-page .user-table-card {
+        min-width: 0;
+        max-width: 100%;
+        overflow: visible;
+    }
+
+    .dashboard-page .user-table {
+        min-width: 700px;
+    }
+
+    .dashboard-page .table-toolbar {
+        max-width: 100%;
+    }
+
+    .dashboard-page .table-toolbar input {
+        max-width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .dashboard-page {
+        padding: 4px 0;
+    }
+
+    .dashboard-page .dashboard-title {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .dashboard-page .dashboard-subtitle {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .dashboard-page .dashboard-header-row {
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .dashboard-page .dashboard-header-actions {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .dashboard-page .dashboard-live-pill,
+    .dashboard-page .dashboard-refresh-btn {
+        font-size: 12px;
+        padding: 9px 12px;
+    }
+
+    /* Statistics Cards */
+
+    .dashboard-page .dashboard-cards {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .dashboard-page .dashboard-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .dashboard-page .card-value {
+        font-size: 23px;
+    }
+
+    .dashboard-page .card-growth {
+        font-size: 11px;
+    }
+
+    .dashboard-page .card-icon {
+        margin-bottom: 0;
+    }
+
+    /* Analytics Chart */
+
+    .dashboard-page .dashboard-middle {
+        margin-top: 18px;
+    }
+
+    .dashboard-page .analytics-card {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .dashboard-page .analytics-header {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .dashboard-page .analytics-header .title h3 {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .dashboard-page .analytics-header svg {
+        flex-shrink: 0;
+    }
+
+    .dashboard-page .analytics-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .dashboard-page .analytics-metrics > div {
+        min-width: 0;
+        padding: 10px;
+    }
+
+    .dashboard-page .analytics-metrics p {
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-page .analytics-metrics h2 {
+        font-size: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-page .chart-box {
+        padding: 10px;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .dashboard-page .chart-box .recharts-responsive-container {
+        min-width: 420px;
+    }
+
+    /* User Directory */
+
+    .dashboard-page .dashboard-table {
+        margin-top: 18px;
+    }
+
+    .dashboard-page .user-table-card {
+        margin-top: 0;
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .dashboard-page .table-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .dashboard-page .table-header h2 {
+        font-size: 19px;
+    }
+
+    .dashboard-page .table-toolbar {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .dashboard-page .table-toolbar input {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .dashboard-page .table-toolbar button {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    /* User Details Modal */
+
+    .dashboard-page .detail-modal {
+        width: calc(100% - 24px);
+        max-height: 90dvh;
+        overflow-y: auto;
+        padding: 16px;
+    }
+
+    .dashboard-page .detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .dashboard-page .detail-modal-footer {
+        flex-wrap: wrap;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 360px) {
+
+    .dashboard-page .dashboard-title {
+        font-size: 22px;
+    }
+
+    .dashboard-page .dashboard-header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard-page .dashboard-live-pill,
+    .dashboard-page .dashboard-refresh-btn {
+        justify-content: center;
+    }
+
+    .dashboard-page .analytics-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-page .user-table-card {
+        padding: 12px;
+    }
+}
+
 /* Responsive */
 @media(max-width:1200px){
     .dashboard-cards{
