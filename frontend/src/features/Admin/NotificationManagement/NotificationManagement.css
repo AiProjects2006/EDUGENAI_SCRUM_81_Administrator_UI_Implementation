@@ -790,3 +790,319 @@
     border-color: #FECACA;
     color: #B91C1C;
 }
+
+.nm-page,
+.nm-page .nm-card,
+.nm-page .nm-hero,
+.nm-page .nm-kpi-card,
+.nm-page .nm-workspace-grid {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.nm-page .nm-kpi-body,
+.nm-page .nm-auto-copy,
+.nm-page .nm-preview-copy,
+.nm-page .nm-feed-copy {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.nm-page .nm-input,
+.nm-page .nm-textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Smaller desktop screens */
+
+@media (max-width: 1300px) {
+
+    .nm-page .nm-workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Tablet layout */
+
+@media (max-width: 1024px) {
+
+    .nm-page .nm-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .nm-page .nm-header {
+        align-items: flex-start;
+    }
+
+    .nm-page .nm-workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nm-page .nm-card {
+        padding: 18px;
+    }
+}
+
+/* Delivery history on narrow screens */
+
+@media (max-width: 760px) {
+
+    .nm-page .nm-feed-row {
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 8px;
+        padding: 14px 0;
+    }
+
+    .nm-page .nm-feed-icon {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .nm-page .nm-feed-copy {
+        grid-column: 2 / 4;
+        grid-row: 1;
+    }
+
+    .nm-page .nm-feed-copy p {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .nm-page .nm-audience-tag {
+        display: inline-flex;
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+        white-space: normal;
+    }
+
+    .nm-page .nm-status-pill {
+        grid-column: 3;
+        grid-row: 2;
+    }
+
+    .nm-page .nm-feed-time {
+        display: block;
+        grid-column: 2 / 4;
+        grid-row: 3;
+        white-space: normal;
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .nm-page {
+        gap: 16px;
+    }
+
+    .nm-page .nm-header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nm-page .nm-header h1 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .nm-page .nm-header-actions {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .nm-page .nm-header-actions .nm-secondary-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nm-page .nm-icon-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .nm-page .nm-primary-btn,
+    .nm-page .nm-secondary-btn {
+        min-height: 44px;
+        height: auto;
+        padding: 10px 12px;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    /* Notification Pulse */
+
+    .nm-page .nm-hero {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: stretch;
+        padding: 18px;
+        border-radius: 16px;
+        gap: 16px;
+    }
+
+    .nm-page .nm-hero-copy h2 {
+        font-size: 19px;
+        overflow-wrap: anywhere;
+    }
+
+    .nm-page .nm-hero-chips {
+        gap: 8px;
+    }
+
+    .nm-page .nm-chip {
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .nm-page .nm-ring {
+        justify-self: center;
+    }
+
+    /* Statistics cards */
+
+    .nm-page .nm-kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .nm-page .nm-kpi-card {
+        padding: 16px;
+    }
+
+    /* Broadcast studio */
+
+    .nm-page .nm-card {
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .nm-page .nm-card-head {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .nm-page .nm-card-head h2 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .nm-page .nm-templates-row {
+        gap: 8px;
+    }
+
+    .nm-page .nm-template-chip {
+        min-height: 44px;
+        white-space: normal;
+    }
+
+    .nm-page .nm-audience-pills {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .nm-page .nm-audience-pills button {
+        min-height: 44px;
+        min-width: 0;
+    }
+
+    .nm-page .nm-input,
+    .nm-page .nm-textarea {
+        font-size: 16px;
+    }
+
+    .nm-page .nm-input {
+        min-height: 44px;
+    }
+
+    .nm-page .nm-textarea {
+        min-height: 120px;
+    }
+
+    .nm-page .nm-live-preview {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .nm-page .nm-form-foot {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .nm-page .nm-char-count {
+        text-align: right;
+    }
+
+    .nm-page .nm-form-foot .nm-primary-btn {
+        width: 100%;
+    }
+
+    /* Smart automations */
+
+    .nm-page .nm-auto-row {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    /* Delivery history filters */
+
+    .nm-page .nm-filter-pills {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .nm-page .nm-filter-pills button {
+        min-width: 0;
+        min-height: 44px;
+        padding: 6px;
+    }
+
+    .nm-page .nm-empty {
+        padding: 16px;
+    }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 360px) {
+
+    .nm-page .nm-card {
+        padding: 12px;
+    }
+
+    .nm-page .nm-hero {
+        padding: 14px;
+    }
+
+    .nm-page .nm-feed-row {
+        grid-template-columns: 36px minmax(0, 1fr);
+    }
+
+    .nm-page .nm-feed-copy {
+        grid-column: 2;
+    }
+
+    .nm-page .nm-audience-tag {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .nm-page .nm-status-pill {
+        grid-column: 2;
+        grid-row: 3;
+        justify-self: start;
+    }
+
+    .nm-page .nm-feed-time {
+        grid-column: 2;
+        grid-row: 4;
+    }
+}

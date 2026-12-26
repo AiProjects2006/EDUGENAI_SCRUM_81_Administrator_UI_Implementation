@@ -1,5 +1,7 @@
+import { useState, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import profile from "../../../assets/profile.jpg";
+
 import {
     GraduationCap,
     LayoutDashboard,
@@ -8,8 +10,11 @@ import {
     BookOpen,
     BarChart3,
     Bell,
-    LogOut
+    LogOut,
+    Menu,
+    X
 } from "lucide-react";
+
 import { useAdminAuth } from "../../../context/AdminAuthContext";
 import "./Sidebar.css";
 
@@ -17,7 +22,25 @@ function Sidebar() {
     const navigate = useNavigate();
     const { user, logout } = useAdminAuth();
 
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+    useEffect(() => {
+        const handleEscape = (event) => {
+            if (event.key === "Escape") {
+                setIsMenuOpen(false);
+            }
+        };
+
+        window.addEventListener("keydown", handleEscape);
+
+        return () => {
+            window.removeEventListener("keydown", handleEscape);
+        };
+    }, []);
+
     const handleLogout = async () => {
+        setIsMenuOpen(false);
+
         try {
             await logout();
         } finally {
@@ -25,123 +48,162 @@ function Sidebar() {
         }
     };
 
-    const displayName = user?.fullName || user?.username || "Administrator";
+    const displayName =
+        user?.fullName || user?.username || "Administrator";
+
+    const navigationItems = [
+        {
+            path: "/",
+            label: "Dashboard",
+            icon: LayoutDashboard
+        },
+        {
+            path: "/users",
+            label: "User Management",
+            icon: Users
+        },
+        {
+            path: "/creators",
+            label: "Content Creators",
+            icon: UserCheck
+        },
+        {
+            path: "/courses",
+            label: "Course Administration",
+            icon: BookOpen
+        },
+        {
+            path: "/analytics-reports",
+            label: "Analytics & Reports",
+            icon: BarChart3
+        },
+        {
+            path: "/notification-management",
+            label: "Notifications",
+            icon: Bell
+        }
+    ];
 
     return (
-        <aside className="sidebar">
-            <div className="sidebar-top">
-                <div className="logo">
-                    <div className="logo-icon">
-                        <GraduationCap size={26} />
-                    </div>
+        <>
+            {/* Mobile Header */}
+            <header className="admin-mobile-header">
 
-                    <div className="logo-text">
-                        <h2>EduGen AI</h2>
-                        <p>ADMIN PORTAL</p>
-                    </div>
+                <div className="admin-mobile-brand">
+                    <GraduationCap size={26} />
+
+                    <span>EduGen AI</span>
                 </div>
 
-                <ul>
-                    <li>
-                        <NavLink
-                            to="/"
-                            className={({ isActive }) =>
-                                isActive ? "active" : ""
-                            }
-                        >
-                            <LayoutDashboard size={20} />
-                            <span>Dashboard</span>
-                        </NavLink>
-                    </li>
+                <button
+                    type="button"
+                    className="admin-menu-toggle"
+                    aria-label={
+                        isMenuOpen ? "Close menu" : "Open menu"
+                    }
+                    aria-expanded={isMenuOpen}
+                    aria-controls="admin-sidebar"
+                    onClick={() =>
+                        setIsMenuOpen(previous => !previous)
+                    }
+                >
+                    {isMenuOpen
+                        ? <X size={24} />
+                        : <Menu size={24} />
+                    }
+                </button>
 
-                    <li>
-                        <NavLink
-                            to="/users"
-                            className={({ isActive }) =>
-                                isActive ? "active" : ""
-                            }
-                        >
-                            <Users size={20} />
-                            <span>User Management</span>
-                        </NavLink>
-                    </li>
+            </header>
 
-                    <li>
-                        <NavLink
-                            to="/creators"
-                            className={({ isActive }) =>
-                                isActive ? "active" : ""
-                            }
-                        >
-                            <UserCheck size={20} />
-                            <span>Content Creators</span>
-                        </NavLink>
-                    </li>
+            {/* Mobile Sidebar Overlay */}
+            {isMenuOpen && (
+                <button
+                    type="button"
+                    className="admin-sidebar-overlay"
+                    aria-label="Close navigation"
+                    tabIndex={-1}
+                    onClick={() => setIsMenuOpen(false)}
+                />
+            )}
 
-                    <li>
-                        <NavLink
-                            to="/courses"
-                            className={({ isActive }) =>
-                                isActive ? "active" : ""
-                            }
-                        >
-                            <BookOpen size={20} />
-                            <span>Course Administration</span>
-                        </NavLink>
-                    </li>
+            {/* Main Sidebar */}
+            <aside
+                id="admin-sidebar"
+                className={`sidebar admin-sidebar ${
+                    isMenuOpen ? "is-open" : ""
+                }`}
+            >
+                <div className="sidebar-top">
 
-                    <li>
-                        <NavLink
-                            to="/analytics-reports"
-                            className={({ isActive }) =>
-                                isActive ? "active" : ""
-                            }
-                        >
-                            <BarChart3 size={20} />
-                            <span>Analytics &amp; Reports</span>
-                        </NavLink>
-                    </li>
+                    <div className="logo">
+                        <div className="logo-icon">
+                            <GraduationCap size={26} />
+                        </div>
 
-                    <li>
-                        <NavLink
-                            to="/notification-management"
-                            className={({ isActive }) =>
-                                isActive ? "active" : ""
-                            }
-                        >
-                            <Bell size={20} />
-                            <span>Notifications</span>
-                        </NavLink>
-                    </li>
-                </ul>
-            </div>
-
-            <div className="sidebar-bottom">
-                <div className="sidebar-footer">
-                    <div className="profile">
-                        <img
-                            src={profile}
-                            alt="Profile"
-                            className="profile-image"
-                        />
-                        <div>
-                            <h4>{displayName}</h4>
-                            <p>Administrator</p>
+                        <div className="logo-text">
+                            <h2>EduGen AI</h2>
+                            <p>ADMIN PORTAL</p>
                         </div>
                     </div>
 
-                    <button
-                        type="button"
-                        className="logout-btn"
-                        onClick={handleLogout}
-                        title="Sign Out of Admin Console"
-                    >
-                        <LogOut size={18} />
-                        Logout
-                    </button>
+                    <ul>
+                        {navigationItems.map(item => {
+                            const Icon = item.icon;
+
+                            return (
+                                <li key={item.path}>
+                                    <NavLink
+                                        to={item.path}
+                                        end={item.path === "/"}
+                                        onClick={() =>
+                                            setIsMenuOpen(false)
+                                        }
+                                        className={({ isActive }) =>
+                                            isActive ? "active" : ""
+                                        }
+                                    >
+                                        <Icon size={20} />
+                                        <span>{item.label}</span>
+                                    </NavLink>
+                                </li>
+                            );
+                        })}
+                    </ul>
+
                 </div>
-            </div>
-        </aside>
+
+                <div className="sidebar-bottom">
+
+                    <div className="sidebar-footer">
+
+                        <div className="profile">
+                            <img
+                                src={profile}
+                                alt="Profile"
+                                className="profile-image"
+                            />
+
+                            <div>
+                                <h4>{displayName}</h4>
+                                <p>Administrator</p>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            className="logout-btn"
+                            onClick={handleLogout}
+                            title="Sign Out of Admin Console"
+                        >
+                            <LogOut size={18} />
+                            Logout
+                        </button>
+
+                    </div>
+                </div>
+
+            </aside>
+        </>
     );
 }
 

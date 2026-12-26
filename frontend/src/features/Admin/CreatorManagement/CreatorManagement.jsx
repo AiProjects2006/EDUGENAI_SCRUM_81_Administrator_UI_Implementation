@@ -561,7 +561,7 @@ export default function CreatorManagement() {
 
                 {/* MODAL 1: Review Creator Application & Proof Documents */}
                 {selectedCreator && (
-                    <div className="modal-overlay" onClick={() => setSelectedCreator(null)}>
+                    <div className="modal-overlay creator-modal-overlay" onClick={() => setSelectedCreator(null)}>
                         <div className="modal-box" onClick={(e) => e.stopPropagation()}>
                             <div className="modal-header">
                                 <div>
@@ -798,7 +798,7 @@ export default function CreatorManagement() {
 
                 {/* Document Inline Preview Modal */}
                 {previewDoc && (
-                    <div className="modal-overlay" style={{ zIndex: 1200 }} onClick={() => setPreviewDoc(null)}>
+                    <div className="modal-overlay creator-modal-overlay" style={{ zIndex: 1200 }} onClick={() => setPreviewDoc(null)}>
                         <div className="admin-doc-preview-modal" onClick={(e) => e.stopPropagation()}>
                             <div className="admin-doc-preview-header">
                                 <div>
@@ -839,7 +839,7 @@ export default function CreatorManagement() {
 
                 {/* MODAL 2: Add Content Creator Directly by Admin */}
                 {showAddModal && (
-                    <div className="modal-overlay" onClick={() => setShowAddModal(false)}>
+                    <div className="modal-overlay creator-modal-overlay" onClick={() => setShowAddModal(false)}>
                         <div className="modal-box" onClick={(e) => e.stopPropagation()}>
                             <div className="modal-header">
                                 <div>

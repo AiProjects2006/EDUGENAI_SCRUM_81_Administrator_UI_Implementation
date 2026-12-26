@@ -345,3 +345,193 @@
 .admin-security-badge svg {
   color: #6D28D9;
 }
+
+.admin-auth-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.admin-auth-page .admin-auth-container {
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.admin-auth-page .admin-form,
+.admin-auth-page .input-field-group,
+.admin-auth-page .input-wrapper {
+  min-width: 0;
+  width: 100%;
+}
+
+.admin-auth-page .admin-auth-alert span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-auth-page .admin-security-badge {
+  max-width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.admin-auth-page .admin-security-badge svg {
+  flex-shrink: 0;
+}
+
+.admin-auth-page #adminPassword {
+  padding-right: 54px;
+}
+
+/* Tablet layout */
+
+@media (max-width: 768px) {
+
+  .admin-auth-page {
+    padding: 24px 20px;
+  }
+
+  .admin-auth-page .admin-auth-container {
+    max-width: 480px;
+    padding: 32px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+  .admin-auth-page {
+    justify-content: flex-start;
+    padding: 20px 16px;
+  }
+
+  .admin-auth-page .admin-auth-container {
+    width: 100%;
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+
+  .admin-auth-page .admin-brand-header {
+    margin-bottom: 20px;
+  }
+
+  .admin-auth-page .admin-logo-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+  }
+
+  .admin-auth-page .admin-title {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  .admin-auth-page .admin-subtitle {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Demo account */
+
+  .admin-auth-page .admin-quickfill-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .admin-auth-page .admin-quickfill-bar span {
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-auth-page .btn-admin-quickfill {
+    width: 100%;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  /* Login form */
+
+  .admin-auth-page .admin-form {
+    gap: 16px;
+  }
+
+  .admin-auth-page .admin-input {
+    min-width: 0;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .admin-auth-page .password-toggle-btn {
+    width: 44px;
+    height: 44px;
+    right: 4px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .admin-auth-page .btn-admin-primary {
+    min-height: 48px;
+    font-size: 15px;
+    white-space: normal;
+  }
+
+  /* Portal links */
+
+  .admin-auth-page .admin-auth-footer {
+    margin-top: 20px;
+  }
+
+  .admin-auth-page .admin-portal-divider {
+    font-size: 11px;
+  }
+
+  .admin-auth-page .admin-portal-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .admin-auth-page .admin-portal-pill {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .admin-auth-page .admin-security-badge {
+    margin-top: 18px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 360px) {
+
+  .admin-auth-page {
+    padding: 12px;
+  }
+
+  .admin-auth-page .admin-auth-container {
+    padding: 20px 16px;
+  }
+
+  .admin-auth-page .admin-title {
+    font-size: 22px;
+  }
+
+  .admin-auth-page .admin-subtitle {
+    font-size: 13px;
+  }
+}
+
+/* Screens with limited height */
+
+@media (max-height: 760px) {
+
+  .admin-auth-page {
+    justify-content: flex-start;
+  }
+}

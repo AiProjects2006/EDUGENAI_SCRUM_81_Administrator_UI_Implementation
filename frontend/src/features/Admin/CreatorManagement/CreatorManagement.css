@@ -1022,3 +1022,309 @@
     border-radius: 10px;
     background: #FFFFFF;
 }
+
+/* =========================================
+   RESPONSIVE CONTENT CREATOR MANAGEMENT
+   ========================================= */
+
+.creator-mgmt-page {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.creator-mgmt-page .creator-stat-card,
+.creator-mgmt-page .stat-info,
+.creator-mgmt-page .creator-filter-card {
+    min-width: 0;
+}
+
+.creator-mgmt-page .stat-icon-wrapper {
+    flex-shrink: 0;
+}
+
+.creator-mgmt-page .header-actions {
+    flex-wrap: wrap;
+}
+
+.creator-mgmt-page .creator-table-card {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Tablet Layout */
+
+@media (max-width: 1024px) {
+
+    .creator-mgmt-page {
+        padding: 8px 0;
+        min-height: auto;
+    }
+
+    .creator-mgmt-page .creator-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .creator-mgmt-page .filter-search-box {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .creator-mgmt-page .creator-table {
+        min-width: 900px;
+    }
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+
+    .creator-mgmt-page {
+        padding: 4px 0;
+    }
+
+    .creator-mgmt-page .creator-mgmt-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .creator-mgmt-page .creator-mgmt-header h1 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .creator-mgmt-page .creator-mgmt-header p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .creator-mgmt-page .header-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .creator-mgmt-page .header-actions button {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    /* Statistics Cards */
+
+    .creator-mgmt-page .creator-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .creator-mgmt-page .creator-stat-card {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .creator-mgmt-page .stat-info h2 {
+        font-size: 24px;
+    }
+
+    .creator-mgmt-page .stat-info p {
+        font-size: 12px;
+    }
+
+    /* Filters and Search */
+
+    .creator-mgmt-page .creator-filter-card {
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .creator-mgmt-page .filter-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+    }
+
+    .creator-mgmt-page .filter-tab {
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .creator-mgmt-page .filter-search-box input {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    /* Content Creator Table */
+
+    .creator-mgmt-page .creator-table-card {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .creator-mgmt-page .creator-table th,
+    .creator-mgmt-page .creator-table td {
+        padding: 12px;
+    }
+
+    .creator-mgmt-page .btn-action-icon {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .creator-mgmt-page .creator-mgmt-header h1 {
+        font-size: 22px;
+    }
+
+    .creator-mgmt-page .filter-tabs {
+        grid-template-columns: 1fr;
+    }
+}
+
+.creator-modal-overlay > .modal-box {
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+}
+
+.creator-modal-overlay .review-card,
+.creator-modal-overlay .form-group {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+
+    .creator-modal-overlay {
+        padding: 12px;
+    }
+
+    .creator-modal-overlay > .modal-box {
+        width: 100%;
+        max-height: calc(100dvh - 24px);
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .creator-modal-overlay .modal-header {
+        padding: 0 0 14px;
+        margin-bottom: 16px;
+        background: transparent;
+        gap: 10px;
+    }
+
+    .creator-modal-overlay .modal-header h2 {
+        font-size: 20px;
+    }
+
+    .creator-modal-overlay .modal-header p {
+        font-size: 12px;
+    }
+
+    .creator-modal-overlay .btn-close-modal {
+        min-width: 40px;
+        min-height: 40px;
+        flex-shrink: 0;
+        background: #F3E8FF;
+        color: #5B21B6;
+    }
+
+    /* Add Creator Form */
+
+    .creator-modal-overlay .creator-form-grid,
+    .creator-modal-overlay .review-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .creator-modal-overlay .form-group input,
+    .creator-modal-overlay .form-group select,
+    .creator-modal-overlay .form-group textarea {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .creator-modal-overlay .form-group input,
+    .creator-modal-overlay .form-group select {
+        min-height: 44px;
+    }
+
+    /* Modal Buttons */
+
+    .creator-modal-overlay .modal-footer {
+        flex-direction: column-reverse;
+        gap: 10px;
+        padding: 16px 0 0;
+        background: transparent;
+    }
+
+    .creator-modal-overlay .modal-footer button {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    /* Verification Documents */
+
+    .creator-modal-overlay .admin-docs-review-section {
+        padding: 12px;
+    }
+
+    .creator-modal-overlay .admin-docs-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .creator-modal-overlay .admin-doc-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .creator-modal-overlay .admin-doc-actions {
+        flex-wrap: wrap;
+    }
+
+    .creator-modal-overlay .admin-doc-actions button {
+        flex: 1;
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    /* Document Preview */
+
+    .creator-modal-overlay .admin-doc-preview-modal {
+        width: 100%;
+        max-height: calc(100dvh - 24px);
+    }
+
+    .creator-modal-overlay .admin-doc-preview-header {
+        flex-wrap: wrap;
+        padding: 12px;
+        gap: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .creator-modal-overlay .admin-doc-preview-actions {
+        flex-wrap: wrap;
+    }
+
+    .creator-modal-overlay .admin-doc-preview-body {
+        min-height: 0;
+        padding: 10px;
+        overflow: auto;
+    }
+}
